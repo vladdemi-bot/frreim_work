@@ -1,0 +1,9 @@
+{
+  "name": "local-db",
+  "private": true,
+  "type": "module",
+  "description": "Локальний PostgreSQL без прав адміністратора (для розробки/тестів)",
+  "dependencies": {
+    "embedded-postgres": "17.12.0-beta.19"
+  }
+}

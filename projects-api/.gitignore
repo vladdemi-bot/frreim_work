@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.test
+*.tsbuildinfo
+.pgdata/
+local-db/node_modules/
