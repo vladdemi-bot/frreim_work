@@ -1,16 +1,18 @@
-import {Injectable,NotFoundException} from '@nestjs/common';
-import {SummaryCache} from './summary-cache';import {SummaryRepository} from './summary.repository';import type {ProjectSummary} from './project-summary.type';
+import {Injectable} from '@nestjs/common';
+import {SummaryCache} from './summary-cache';import {ProjectsRepository,type ProjectSummary} from './projects.repository';import {CacheLog} from './cache-log';
 @Injectable()
 export class ProjectSummaryService {
- constructor(private readonly repo:SummaryRepository,private readonly cache:SummaryCache){}
- async getSummary(projectId:number):Promise<ProjectSummary>{
+ constructor(private readonly repository:ProjectsRepository,private readonly cache:SummaryCache,private readonly trace:CacheLog){}
+ async get(projectId:number):Promise<ProjectSummary>{
   const key=`project-summary:${projectId}`;
   const cached=await this.cache.get(key);
-  if(cached!==undefined)return cached;
-  const summary=await this.repo.getSummary(projectId);
-  if(!summary)throw new NotFoundException('PROJECT_NOT_FOUND');
+  if(cached){
+   this.trace.record('HIT',key);
+   return cached;
+  }
+  this.trace.record('MISS',key);
+  const summary=this.repository.summary(projectId);
   await this.cache.set(key,summary,30);
   return summary;
  }
- async invalidate(projectId:number):Promise<void>{await this.cache.del(`project-summary:${projectId}`);}
 }
