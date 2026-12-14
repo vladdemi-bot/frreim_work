@@ -1,0 +1,21 @@
+@baseUrl = http://127.0.0.1:3014
+@providerUrl = http://127.0.0.1:4014
+
+### Перемикання провайдера в body-slow
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "body-slow"}
+
+### GET погоди після body-slow → 504
+GET {{baseUrl}}/events/1/weather
+
+
+### Повернути режим success
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "success"}
+
+### Повторний GET погоди → 200
+GET {{baseUrl}}/events/1/weather
