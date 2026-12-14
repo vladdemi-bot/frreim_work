@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "CampusHub ПР14 — вихідний GET і таймаут",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3014"
+    },
+    {
+      "key": "providerUrl",
+      "value": "http://127.0.0.1:4014"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 CampusHub health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Режим success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{providerUrl}}/_demo/mode",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\": \"success\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET weather після success → 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/events/1/weather"
+      }
+    },
+    {
+      "name": "Режим slow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{providerUrl}}/_demo/mode",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\": \"slow\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET weather після slow → 504",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/events/1/weather"
+      }
+    },
+    {
+      "name": "Режим invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{providerUrl}}/_demo/mode",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\": \"invalid\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET weather після invalid → 502",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/events/1/weather"
+      }
+    },
+    {
+      "name": "Режим error",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{providerUrl}}/_demo/mode",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\": \"error\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET weather після error → 502",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/events/1/weather"
+      }
+    },
+    {
+      "name": "Події немає → 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/events/999/weather"
+      }
+    },
+    {
+      "name": "Повернути success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{providerUrl}}/_demo/mode",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\": \"success\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

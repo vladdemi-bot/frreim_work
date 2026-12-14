@@ -1,0 +1,56 @@
+@baseUrl = http://127.0.0.1:3014
+@providerUrl = http://127.0.0.1:4014
+
+### 00 CampusHub health
+GET {{baseUrl}}/health
+
+
+### Режим success
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "success"}
+
+### GET weather після success → 200
+GET {{baseUrl}}/events/1/weather
+
+
+### Режим slow
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "slow"}
+
+### GET weather після slow → 504
+GET {{baseUrl}}/events/1/weather
+
+
+### Режим invalid
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "invalid"}
+
+### GET weather після invalid → 502
+GET {{baseUrl}}/events/1/weather
+
+
+### Режим error
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "error"}
+
+### GET weather після error → 502
+GET {{baseUrl}}/events/1/weather
+
+
+### Події немає → 404
+GET {{baseUrl}}/events/999/weather
+
+
+### Повернути success
+POST {{providerUrl}}/_demo/mode
+Content-Type: application/json
+
+{"mode": "success"}
